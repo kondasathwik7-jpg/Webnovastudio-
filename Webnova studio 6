@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebNova Studio | Digital Excellence</title>
+<meta name="description" content="WebNova Studio creates modern, professional and responsive websites for businesses and brands.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080d1b;
+    color: #fff;
+}
+
+:root {
+    --blue: #3985ff;
+    --light: #8eb8ff;
+    --dark: #080d1b;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(8,13,27,0.95);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #1b2942;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: white;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav ul a {
+    color: #c5d0e4;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav ul a:hover {
+    color: var(--blue);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #1763d7;
+    transform: translateY(-3px);
+}
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+    background:
+    radial-gradient(circle at 80% 40%, #153b75 0%, transparent 35%),
+    linear-gradient(120deg,#080d1b,#101d37);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tag {
+    color: #75aaff;
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 75px);
+    line-height: 1.12;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    color: #aab8d0;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.section {
+    padding: 90px 9%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.heading h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.heading p {
+    color: #9baac1;
+    line-height: 1.7;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #111d33;
+    padding: 32px;
+    border: 1px solid #253858;
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.card p {
+    color: #9baac1;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.about {
+    background: #0d1629;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content h2 {
+    font-size: 38px;
+    margin-bottom: 25px;
+}
+
+.about-content p {
+    color: #aab8d0;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.project {
+    padding: 40px 25px;
+    background: linear-gradient(145deg,#142747,#10182a);
+    border: 1px solid #263b5c;
+    border-radius: 13px;
+}
+
+.project h3 {
+    margin-bottom: 12px;
+}
+
+.project p {
+    color: #aab8d0;
+    line-height: 1.7;
+}
+
+.contact {
+    background: linear-gradient(120deg,#10264b,#080d1b);
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.contact p {
+    color: #b6c5db;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.contact-number {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 25px 0;
+    color: var(--light);
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    background: #050914;
+    color: #8292aa;
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer span {
+    color: var(--blue);
+}
+
+@media(max-width:700px) {
+    nav {
+        padding: 18px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav ul {
+        width: 100%;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    nav ul a {
+        font-size: 12px;
+    }
+
+    nav .btn {
+        display: none;
+    }
+
+    .hero {
+        padding: 80px 7%;
+        min-height: 550px;
+    }
+
+    .section {
+        padding: 70px 7%;
+    }
+
+    .heading h2,
+    .about-content h2,
+    .contact h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">WEBNOVA<span>.</span></div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#contact" class="btn">Let's Talk</a>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO WEBNOVA STUDIO</div>
+
+        <h1>
+            We Build <span>Digital</span><br>
+            Experiences.
+        </h1>
+
+        <p>
+            Transform your ideas into powerful digital experiences.
+            We create modern, attractive and responsive websites
+            that help businesses build their online presence.
+        </p>
+
+        <a href="#contact" class="btn">Start Your Project →</a>
+    </div>
+</section>
+
+<section class="section" id="services">
+    <div class="heading">
+        <h2>Our Services</h2>
+        <p>Creative solutions to grow your business online.</p>
+    </div>
+
+    <div class="services">
+
+        <div class="card">
+            <div class="icon">🌐</div>
+            <h3>Website Development</h3>
+            <p>Modern, responsive and professional websites
+            designed for your business.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎨</div>
+            <h3>Website Design</h3>
+            <p>Beautiful layouts and creative designs
+            that make your brand stand out.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📱</div>
+            <h3>Mobile Responsive</h3>
+            <p>Websites that work smoothly on mobiles,
+            tablets and computers.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>Business Websites</h3>
+            <p>Professional online platforms to
+            showcase your products and services.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section about" id="about">
+    <div class="about-content">
+        <div class="tag">WHO WE ARE</div>
+        <h2>About WebNova Studio</h2>
+
+        <p>
+            WebNova Studio is a creative digital web design studio
+            focused on building modern and professional websites.
+            Our mission is to help businesses, entrepreneurs and
+            startups establish a strong digital presence through
+            creative design and smart web solutions.
+            <br><br>
+            We believe every great idea deserves a great website.
+        </p>
+    </div>
+</section>
+
+<section class="section" id="projects">
+    <div class="heading">
+        <h2>Our Portfolio</h2>
+        <p>Explore the types of websites we can create.</p>
+    </div>
+
+    <div class="projects">
+
+        <div class="project">
+            <h3>🛍️ E-Commerce Website</h3>
+            <p>Modern online stores for products,
+            shopping and business growth.</p>
+        </div>
+
+        <div class="project">
+            <h3>🏢 Business Website</h3>
+            <p>Professional websites for companies,
+            agencies and startups.</p>
+        </div>
+
+        <div class="project">
+            <h3>💼 Portfolio Website</h3>
+            <p>Personal websites to showcase
+            skills, projects and achievements.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section contact" id="contact">
+    <div class="tag">LET'S WORK TOGETHER</div>
+    <h2>Have a Project in Mind?</h2>
+
+    <p>
+        Let's turn your ideas into an amazing website.
+        Contact WebNova Studio today.
+    </p>
+
+    <div class="contact-number">
+        +91 94943 93357
+    </div>
+
+    <a href="https://wa.me/919494393357"
+       class="btn" target="_blank">
+       Contact on WhatsApp →
+    </a>
+</section>
+
+<footer>
+    <div class="logo">WEBNOVA<span>.</span></div>
+    <p>Creating Digital Excellence.</p>
+    <p>© 2026 WebNova Studio. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
